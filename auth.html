@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportFuel — Вход и регистрация</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header class="page-header">
+    <div class="wrapper page-header__inner">
+      <div class="page-header__logo">
+        <a href="index.html" class="page-header__logo-link">
+          <span class="logo-accent">Sport</span>Михэль
+        </a>
+      </div>
+
+      <nav class="nav" id="mainNav" aria-label="Навигация по сайту">
+        <ul class="nav__list">  
+          <li class="nav__item"><a href="index.html#catalog" class="nav__link">Ассортимент</a></li>
+          <li class="nav__item"><a href="index.html#advantages" class="nav__link">Преимущества</a></li>
+          <li class="nav__item"><a href="index.html#reviews" class="nav__link">Отзывы</a></li>
+          <li class="nav__item"><a href="index.html#faq" class="nav__link">FAQ</a></li>
+          <li class="nav__item"><a href="index.html#order" class="nav__link">Заявка</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <!-- Переключение темы -->
+        <button class="theme-switch-btn" id="themeSwitch" aria-label="Сменить тему оформления" title="Сменить тему">
+          <span class="theme-icon light-icon">☀️</span>
+          <span class="theme-icon dark-icon">🌙</span>
+        </button>
+
+        <a href="index.html" class="btn btn--accent header-cta-btn">← В магазин</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="wrapper">
+      <div class="auth-container">
+
+        <!-- Карточка активного профиля (когда пользователь вошел) -->
+        <div id="profileCard" class="account-card" style="display: none;">
+          <div class="account-profile-header">
+            <div class="account-avatar">👤</div>
+            <div class="account-profile-info">
+              <h2 class="account-user-name" id="profileUserName">Пользователь</h2>
+              <p class="account-user-email" id="profileUserEmail">email@example.com</p>
+            </div>
+          </div>
+
+          <div class="account-badge-status">
+            <span class="status-dot"></span> Активный аккаунт SportFuel
+          </div>
+
+          <div class="account-actions">
+            <a href="index.html#catalog" class="btn btn--accent account-action-btn">Перейти к покупкам</a>
+            <a href="index.html#order" class="btn btn--outline account-action-btn">Оформить заказ</a>
+            <button id="accountLogoutBtn" class="account-logout-btn">Выйти из аккаунта</button>
+          </div>
+        </div>
+
+        <!-- Карточка авторизации и регистрации (когда не вошел) -->
+        <div id="authBox" class="account-card">
+          <!-- Переключатель вкладок Вход / Регистрация -->
+          <div class="auth-nav-tabs">
+            <button class="auth-nav-tab is-active" id="btnTabLogin" type="button">Вход</button>
+            <button class="auth-nav-tab" id="btnTabRegister" type="button">Регистрация</button>
+          </div>
+
+          <!-- Блок сообщений об ошибках и успехе -->
+          <div id="authAlert" class="auth-alert"></div>
+
+          <!-- Вкладка 1: Форма входа -->
+          <form id="formLogin" class="account-form is-active">
+            <div class="lead-form__group">
+              <label for="loginEmailInput" class="lead-form__label">Электронная почта <span class="lead-form__star">*</span></label>
+              <input type="email" id="loginEmailInput" class="lead-form__control" placeholder="name@mail.ru" required>
+            </div>
+
+            <div class="lead-form__group">
+              <label for="loginPassInput" class="lead-form__label">Пароль <span class="lead-form__star">*</span></label>
+              <input type="password" id="loginPassInput" class="lead-form__control" placeholder="Введите ваш пароль" required>
+            </div>
+
+            <div class="lead-form__agree" style="margin-bottom: 20px;">
+              <input type="checkbox" id="loginAgree" class="lead-form__checkbox" required checked>
+              <label for="loginAgree" class="lead-form__agree-label">
+                Даю согласие на <a href="#" class="open-privacy-policy auth-policy-link">обработку персональных данных</a> при авторизации <span class="lead-form__star">*</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn--accent account-submit-btn">Войти в аккаунт</button>
+
+            <p class="auth-switch-prompt">
+              Еще нет аккаунта? <button type="button" id="linkToRegister" class="auth-text-link">Зарегистрироваться</button>
+            </p>
+          </form>
+
+          <!-- Вкладка 2: Форма регистрации -->
+          <form id="formRegister" class="account-form">
+            <div class="lead-form__group">
+              <label for="regNameInput" class="lead-form__label">Ваше имя <span class="lead-form__star">*</span></label>
+              <input type="text" id="regNameInput" class="lead-form__control" placeholder="Иван" required>
+            </div>
+
+            <div class="lead-form__group">
+              <label for="regEmailInput" class="lead-form__label">Электронная почта <span class="lead-form__star">*</span></label>
+              <input type="email" id="regEmailInput" class="lead-form__control" placeholder="name@mail.ru" required>
+            </div>
+
+            <div class="lead-form__group">
+              <label for="regPassInput" class="lead-form__label">Придумайте пароль <span class="lead-form__star">*</span></label>
+              <input type="password" id="regPassInput" class="lead-form__control" placeholder="Минимум 6 символов" required minlength="6">
+            </div>
+
+            <div class="lead-form__agree" style="margin-bottom: 20px;">
+              <input type="checkbox" id="regAgree" class="lead-form__checkbox" required checked>
+              <label for="regAgree" class="lead-form__agree-label">
+                Согласен на <a href="#" class="open-privacy-policy auth-policy-link">обработку персональных данных</a> в соответствии с политикой конфиденциальности <span class="lead-form__star">*</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn--accent account-submit-btn">Создать аккаунт</button>
+
+            <p class="auth-switch-prompt">
+              Уже зарегистрированы? <button type="button" id="linkToLogin" class="auth-text-link">Войти</button>
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Футер сайта -->
+  <footer class="site-footer">
+    <div class="wrapper">
+      <div class="site-footer__copy" style="text-align: center; padding: 24px 0;">
+        <p>&copy; 2026 SportFuel. Все права защищены. Спортивное питание и добавки.</p>
+        <p style="margin-top: 10px;">
+          <a href="#" class="open-privacy-policy auth-policy-link" style="font-size: 0.85rem;">Политика конфиденциальности и согласие на обработку данных</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно: Согласие и Политика конфиденциальности -->
+  <div class="popup-modal" id="privacyPolicyModal" aria-hidden="true">
+    <div class="popup-modal__backdrop" id="privacyPolicyBackdrop"></div>
+    <div class="popup-modal__window privacy-modal__window">
+      <button class="popup-modal__close" id="privacyPolicyClose" aria-label="Закрыть окно">&times;</button>
+      <h3 class="popup-modal__title">Согласие на обработку персональных данных</h3>
+      <div class="privacy-modal__body">
+        <p>Настоящим в соответствии с Федеральным законом № 152-ФЗ «О персональных данных» от 27.07.2006 года, регистрируясь, выполняя вход, оформляя заказ или отправляя заявку на сайте <strong>SportFuel</strong>, вы свободно, своей волей и в своем интересе подтверждаете согласие на обработку ваших персональных данных оператором.</p>
+        
+        <h4>1. Оператор персональных данных</h4>
+        <p>Оператором обработки персональных данных является интернет-магазин спортивного питания и добавок <strong>SportFuel</strong> (e-mail: order@sportfuel.ru, телефон: 8 (800) 555-35-35).</p>
+
+        <h4>2. Перечень обрабатываемых данных</h4>
+        <ul>
+          <li>Фамилия, имя, отчество;</li>
+          <li>Контактный номер телефона;</li>
+          <li>Адрес электронной почты (e-mail);</li>
+          <li>Адрес доставки заказа;</li>
+          <li>Технические данные: IP-адрес, cookie-файлы, информация о браузере и устройстве.</li>
+        </ul>
+
+        <h4>3. Цели сбора и обработки данных</h4>
+        <ul>
+          <li>Регистрация учетной записи и аутентификация в личном кабинете покупателя;</li>
+          <li>Оформление, обработка и оперативная курьерская доставка заказов;</li>
+          <li>Предоставление консультаций специалистов-нутрициологов и обратная связь;</li>
+          <li>Информирование о статусе заказа, акциях и специальных бонусных предложениях;</li>
+          <li>Обеспечение безопасности и стабильного функционирования веб-сайта.</li>
+        </ul>
+
+        <h4>4. Защита и безопасность данных</h4>
+        <p>Обработка данных осуществляется на защищенных серверах с применением современных стандартов шифрования (включая криптографическое хеширование паролей с солью bcrypt и JWT-авторизацию). Персональные данные никогда не передаются посторонним лицам, кроме аккредитованных курьерских служб для выполнения доставки.</p>
+
+        <h4>5. Срок действия согласия и порядок отзыва</h4>
+        <p>Согласие действует бессрочно с момента его предоставления до момента отзыва. Вы можете отозвать согласие в любой момент, направив письмо с темой «Отзыв согласия на обработку ПДн» на адрес <strong>order@sportfuel.ru</strong> или удалив профиль в личном кабинете.</p>
+      </div>
+      <div class="privacy-modal__footer">
+        <button type="button" class="btn btn--accent" id="privacyPolicyConfirmBtn">Понятно, согласен</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Плашка согласия на сайте (Cookie & Персональные данные) -->
+  <div class="consent-banner" id="cookieConsentBanner" role="region" aria-label="Уведомление об обработке персональных данных">
+    <div class="consent-banner__content">
+      <div class="consent-banner__icon">🍪</div>
+      <p class="consent-banner__text">
+        Мы используем файлы cookie и обрабатываем персональные данные пользователей для обеспечения работы магазина в соответствии с 
+        <a href="#" class="consent-banner__link open-privacy-policy">Политикой конфиденциальности</a>.
+        Продолжая использование сайта, вы даете согласие на обработку данных.
+      </p>
+    </div>
+    <div class="consent-banner__actions">
+      <button type="button" class="btn btn--accent consent-banner__btn" id="cookieAcceptBtn">Согласен</button>
+      <button type="button" class="btn btn--outline consent-banner__btn open-privacy-policy">Подробнее</button>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

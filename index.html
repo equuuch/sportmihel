@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportFuel — Премиальное спортивное питание и добавки</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header class="page-header">
+    <div class="wrapper page-header__inner">
+      <div class="page-header__logo">
+        <a href="index.html" class="page-header__logo-link">
+          <span class="logo-accent">Sport</span>Михэль
+        </a>
+      </div>
+
+      <!-- Основная навигация -->
+      <nav class="nav" id="mainNav" aria-label="Навигация по сайту">
+        <ul class="nav__list">  
+          <li class="nav__item"><a href="#catalog" class="nav__link">Ассортимент</a></li>
+          <li class="nav__item"><a href="#advantages" class="nav__link">Преимущества</a></li>
+          <li class="nav__item"><a href="#gallery" class="nav__link">Галерея</a></li>
+          <li class="nav__item"><a href="#guide" class="nav__link">Как заказать</a></li>
+          <li class="nav__item"><a href="#reviews" class="nav__link">Отзывы</a></li>
+          <li class="nav__item"><a href="#faq" class="nav__link">FAQ</a></li>
+          <li class="nav__item"><a href="#order" class="nav__link">Заявка</a></li>
+        </ul>
+      </nav>
+
+      <!-- Инструменты шапки -->
+      <div class="header-tools">
+        <!-- Переключение темы -->
+        <button class="theme-switch-btn" id="themeSwitch" aria-label="Сменить тему оформления" title="Сменить тему">
+          <span class="theme-icon light-icon">☀️</span>
+          <span class="theme-icon dark-icon">🌙</span>
+        </button>
+
+        <!-- Кнопка личного кабинета -->
+        <button class="auth-header-link" id="headerAuthBtn">
+          <span>👤</span>
+          <span id="headerAuthStatus">Войти</span>
+        </button>
+
+        <!-- Кнопка быстрой заявки -->
+        <button class="btn btn--accent header-cta-btn open-modal-trigger">Консультация</button>
+
+        <!-- Мобильный бургер -->
+        <button class="nav-burger" id="burgerToggle" aria-label="Открыть мобильное меню" aria-expanded="false">
+          <span class="nav-burger__line"></span>
+          <span class="nav-burger__line"></span>
+          <span class="nav-burger__line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное выкатное меню -->
+    <div class="nav-drawer" id="mobileDrawer">
+      <div class="nav-drawer__overlay" id="drawerOverlay"></div>
+      <div class="nav-drawer__panel">
+        <ul class="nav-drawer__menu">
+          <li><a href="#catalog" class="nav-drawer__link">Ассортимент</a></li>
+          <li><a href="#advantages" class="nav-drawer__link">Преимущества</a></li>
+          <li><a href="#gallery" class="nav-drawer__link">Галерея</a></li>
+          <li><a href="#guide" class="nav-drawer__link">Как заказать</a></li>
+          <li><a href="#reviews" class="nav-drawer__link">Отзывы</a></li>
+          <li><a href="#faq" class="nav-drawer__link">FAQ</a></li>
+          <li><a href="#order" class="nav-drawer__link">Заявка</a></li>
+          <li><a href="auth.html" class="nav-drawer__link" style="color: var(--color-primary); font-weight: 700;">👤 Личный кабинет</a></li>
+        </ul>
+        <button class="btn btn--accent nav-drawer__cta open-modal-trigger">Оставить заявку</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главный баннер -->
+    <section class="hero-section" id="hero">
+      <div class="wrapper hero-section__inner">
+        <div class="hero-section__info">
+          <h1 class="hero-section__title">Спортивное питание,<br>которому доверяют</h1>
+          <p class="hero-section__subtitle">
+            Сертифицированный протеин, чистые аминокислоты, микронизированный креатин и мультивитаминные комплексы. Подберем оптимальный рацион под ваши тренировочные цели.
+          </p>
+          <div class="hero-section__btns">
+            <a href="#catalog" class="btn btn--accent hero-section__btn">Выбрать в каталоге</a>
+            <button class="btn btn--outline open-modal-trigger" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.4);">Бесплатная консультация</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="advantages" id="advantages">
+      <div class="wrapper">
+        <h2 class="section-title">Почему выбирают SportFuel</h2>
+        
+        <div class="advantages__grid">
+          <article class="advantage-card">
+            <div class="advantage-card__icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+              </svg>
+            </div>
+            <h3 class="advantage-card__title">100% Оригинал</h3>
+            <p class="advantage-card__text">
+              Прямые поставки от официальных дистрибьюторов. Каждая банка имеет защитные пломбы, голограммы и подтвержденную декларацию соответствия.
+            </p>
+          </article>
+
+          <article class="advantage-card">
+            <div class="advantage-card__icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+              </svg>
+            </div>
+            <h3 class="advantage-card__title">Чистый состав</h3>
+            <p class="advantage-card__text">
+              Никаких скрытых примесей и сомнительных компонентов. Только честная концентрация белка, аминокислот и натуральные ароматизаторы.
+            </p>
+          </article>
+
+          <article class="advantage-card">
+            <div class="advantage-card__icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+              </svg>
+            </div>
+            <h3 class="advantage-card__title">Быстрая доставка</h3>
+            <p class="advantage-card__text">
+              Отправка заказа день в день. Доставка курьером до двери за 1–3 дня или в удобные постаматы и пункты выдачи по всей России.
+            </p>
+          </article>
+
+          <article class="advantage-card">
+            <div class="advantage-card__icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+              </svg>
+            </div>
+            <h3 class="advantage-card__title">Подбор под цели</h3>
+            <p class="advantage-card__text">
+              Бесплатная консультация опытного нутрициолога. Составим персональный стек добавок под набор массы, сушку или выносливость.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ассортимент (Каталог) -->
+    <section class="catalog" id="catalog">
+      <div class="wrapper">
+        <h2 class="section-title">Популярные категории</h2>
+
+        <div class="catalog__grid">
+          <div class="catalog-item">
+            <div class="catalog-item__body">
+              <svg class="catalog-item__icon" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 12H6v-1.4c0-2 4-3.1 6-3.1s6 1.1 6 3.1V18z"/>
+              </svg>
+              <h3 class="catalog-item__title">Протеин и Гейнеры</h3>
+              <p class="catalog-item__desc">Сывороточный концентрат, изолят и высокоуглеводные смеси для быстрого роста мышц и восстановления.</p>
+            </div>
+            <a href="#order" class="catalog-item__link">Заказать &rarr;</a>
+          </div>
+
+          <div class="catalog-item">
+            <div class="catalog-item__body">
+              <svg class="catalog-item__icon" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/>
+              </svg>
+              <h3 class="catalog-item__title">BCAA и Аминокислоты</h3>
+              <p class="catalog-item__desc">Незаменимый комплекс лейцина, изолейцина и валина для защиты мышечных волокон от катаболизма.</p>
+            </div>
+            <a href="#order" class="catalog-item__link">Заказать &rarr;</a>
+          </div>
+
+          <div class="catalog-item">
+            <div class="catalog-item__body">
+              <svg class="catalog-item__icon" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <h3 class="catalog-item__title">Креатин Моногидрат</h3>
+              <p class="catalog-item__desc">100% ультрамикронизированный порошок для взрывной силы, выносливости и увеличения рабочих весов.</p>
+            </div>
+            <a href="#order" class="catalog-item__link">Заказать &rarr;</a>
+          </div>
+
+          <div class="catalog-item">
+            <div class="catalog-item__body">
+              <svg class="catalog-item__icon" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <h3 class="catalog-item__title">Витамины и Минералы</h3>
+              <p class="catalog-item__desc">Сбалансированные ежедневные формулы для укрепления иммунитета, поддержки связок и бодрости.</p>
+            </div>
+            <a href="#order" class="catalog-item__link">Заказать &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Интерактивная база упражнений -->
+        <div class="api-training-section" id="apiTrainingSection" style="margin-top: 50px; padding-top: 40px; border-top: 1px solid var(--color-border, #e2e8f0);">
+          <div class="section-header text-center" style="margin-bottom: 24px;">
+            <span class="section-tag" style="display: inline-block; padding: 4px 12px; background: rgba(37, 99, 235, 0.1); color: #2563eb; font-weight: 700; font-size: 0.82rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">БАЗА ТРЕНИРОВОК</span>
+            <h3 style="font-size: 1.85rem; font-weight: 800; color: var(--color-text, #0f172a); margin-top: 6px;">Интерактивная база упражнений</h3>
+            <p style="color: var(--color-text-muted, #64748b); font-size: 0.95rem; max-width: 650px; margin: 8px auto 0;">
+              Упражнения, задействованные группы мышц и правильная техника выполнения
+            </p>
+          </div>
+
+          <!-- Блок фильтрации и обновление -->
+          <div class="api-controls" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 24px;">
+            <div class="api-filters" id="wgerCategoryFilters" style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" class="api-filter-btn is-active" data-cat="all">Все группы</button>
+              <button type="button" class="api-filter-btn" data-cat="10">Пресс</button>
+              <button type="button" class="api-filter-btn" data-cat="8">Руки</button>
+              <button type="button" class="api-filter-btn" data-cat="9">Ноги</button>
+              <button type="button" class="api-filter-btn" data-cat="13">Плечи</button>
+              <button type="button" class="api-filter-btn" data-cat="11">Грудь</button>
+            </div>
+            <button type="button" class="btn btn--accent api-refresh-btn" id="wgerRefreshBtn" style="padding: 10px 20px; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px;">
+              <span>🔄</span> Обновить список
+            </button>
+          </div>
+
+          <!-- Спиннер загрузки -->
+          <div class="wger-loading" id="wgerSpinner" style="display: none; flex-direction: column; align-items: center; justify-content: center; padding: 50px 20px; color: #64748b;">
+            <div class="wger-spinner-circle"></div>
+            <p style="margin-top: 14px; font-weight: 600;">Загрузка упражнений...</p>
+          </div>
+
+          <!-- Блок ошибки -->
+          <div class="wger-error" id="wgerError" style="display: none; background: rgba(239, 68, 68, 0.08); border: 1.5px solid #ef4444; border-radius: 14px; padding: 24px; text-align: center; margin: 20px 0;">
+            <p style="color: #ef4444; font-weight: 700; font-size: 1.05rem; margin-bottom: 12px;">Не удалось загрузить упражнения. Пожалуйста, попробуйте снова.</p>
+            <button type="button" class="btn btn--outline" id="wgerRetryBtn">Повторить попытку</button>
+          </div>
+
+          <!-- Контейнер для карточек -->
+          <div class="characters-container exercises-grid" id="wgerExercisesContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактивная витрина флагманских продуктов -->
+    <section class="gallery-view" id="gallery">
+      <div class="wrapper">
+        <div class="section-header text-center" style="margin-bottom: 36px;">
+          <span class="section-tag" style="display: inline-block; padding: 4px 12px; background: rgba(30, 58, 138, 0.08); color: var(--color-primary); font-weight: 700; font-size: 0.82rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Флагманская линейка</span>
+          <h2 class="section-title" style="margin-bottom: 10px;">Интерактивная витрина продуктов</h2>
+          <p style="color: var(--color-muted); max-width: 620px; margin: 0 auto; font-size: 0.95rem;">
+            Выберите продукт из списка ниже, чтобы ознакомиться с нутриентным профилем, чистым составом и актуальной стоимостью
+          </p>
+        </div>
+
+        <div class="gallery-view__showcase">
+          <!-- Центральная сцена -->
+          <div class="gallery-view__stage">
+            <div class="gallery-view__visual">
+              <span class="gallery-view__badge" id="activeGalleryBadge">⭐ Бестселлер</span>
+              <div class="gallery-view__image-box">
+                <img id="activeGalleryImage" src="img/protein.svg" alt="Протеин" class="gallery-view__current-img">
+              </div>
+            </div>
+
+            <div class="gallery-view__details">
+              <span class="gallery-view__category" id="activeGalleryCategory">Сывороточный протеин</span>
+              <h3 class="gallery-view__name" id="activeGalleryTitle">Сывороточный протеин 100% Gold Whey</h3>
+              <p class="gallery-view__desc" id="activeGalleryDesc">
+                Высокоочищенная белковая матрица с быстрой кинетикой усвоения. Способствует эффективному росту сухой мышечной массы, снижает катаболизм и ускоряет регенерацию мышечных волокон после интенсивных тренировок.
+              </p>
+
+              <!-- Метрики / характеристики -->
+              <div class="gallery-view__specs">
+                <div class="gallery-view__spec-item">
+                  <span class="gallery-view__spec-value" id="specMihelVal1">25 г</span>
+                  <span class="gallery-view__spec-label" id="specMihelLbl1">Белок на порцию</span>
+                </div>
+                <div class="gallery-view__spec-item">
+                  <span class="gallery-view__spec-value" id="specMihelVal2">5.5 г</span>
+                  <span class="gallery-view__spec-label" id="specMihelLbl2">BCAA аминокислоты</span>
+                </div>
+                <div class="gallery-view__spec-item">
+                  <span class="gallery-view__spec-value" id="specMihelVal3">1.2 г</span>
+                  <span class="gallery-view__spec-label" id="specMihelLbl3">Углеводы</span>
+                </div>
+                <div class="gallery-view__spec-item">
+                  <span class="gallery-view__spec-value" id="specMihelVal4">32</span>
+                  <span class="gallery-view__spec-label" id="specMihelLbl4">Порции в банке</span>
+                </div>
+              </div>
+
+              <!-- Цены и действие -->
+              <div class="gallery-view__actions">
+                <div class="gallery-view__price-wrap">
+                  <span class="gallery-view__price" id="activeGalleryPrice">3 190 ₽</span>
+                  <span class="gallery-view__old-price" id="activeGalleryOldPrice">3 800 ₽</span>
+                </div>
+                <a href="#order" class="btn btn--accent gallery-view__order-btn" id="activeGalleryOrderBtn">
+                  Заказать этот продукт &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Навигационные табы продуктов -->
+          <div class="gallery-view__tabs" id="thumbGalleryContainer">
+            <button class="gallery-view__tab is-selected"
+                    data-img="img/protein.svg"
+                    data-badge="⭐ Бестселлер"
+                    data-cat="Сывороточный протеин"
+                    data-title="Сывороточный протеин 100% Gold Whey"
+                    data-desc="Высокоочищенная белковая матрица с быстрой кинетикой усвоения. Способствует эффективному росту сухой мышечной массы, снижает катаболизм и ускоряет регенерацию мышечных волокон после интенсивных тренировок."
+                    data-v1="25 г" data-l1="Белок на порцию"
+                    data-v2="5.5 г" data-l2="BCAA аминокислоты"
+                    data-v3="1.2 г" data-l3="Углеводы"
+                    data-v4="32" data-l4="Порции в банке"
+                    data-price="3 190 ₽" data-old="3 800 ₽">
+              <div class="gallery-view__tab-icon">
+                <img src="img/protein.svg" alt="Протеин">
+              </div>
+              <div class="gallery-view__tab-meta">
+                <span class="gallery-view__tab-type">Протеин</span>
+                <span class="gallery-view__tab-name">100% Gold Whey</span>
+                <span class="gallery-view__tab-cost">3 190 ₽</span>
+              </div>
+            </button>
+
+            <button class="gallery-view__tab"
+                    data-img="img/bcaa.svg"
+                    data-badge="⚡ Выносливость"
+                    data-cat="Аминокислоты BCAA"
+                    data-title="Аминокислотный комплекс BCAA 8:1:1 Recovery"
+                    data-desc="Мощная формула с усиленной дозировкой L-лейцина для мгновенной защиты мышц от разрушения при интенсивном тренинге, снижения мышечной крепатуры и улучшения гидратации клеток."
+                    data-v1="7 500 мг" data-l1="BCAA в порции"
+                    data-v2="8:1:1" data-l2="Пропорция L-лейцина"
+                    data-v3="0 кал" data-l3="Калорийность"
+                    data-v4="40" data-l4="Порций в банке"
+                    data-price="1 890 ₽" data-old="2 350 ₽">
+              <div class="gallery-view__tab-icon">
+                <img src="img/bcaa.svg" alt="BCAA">
+              </div>
+              <div class="gallery-view__tab-meta">
+                <span class="gallery-view__tab-type">BCAA 8:1:1</span>
+                <span class="gallery-view__tab-name">BCAA Recovery</span>
+                <span class="gallery-view__tab-cost">1 890 ₽</span>
+              </div>
+            </button>
+
+            <button class="gallery-view__tab"
+                    data-img="img/creatine.svg"
+                    data-badge="💪 Взрывная сила"
+                    data-cat="Креатин моногидрат"
+                    data-title="Креатин Моногидрат UltraPure 300g"
+                    data-desc="Фармацевтический микронизированный креатин для увеличения силовых показателей, взрывной мощи и выносливости. Повышает уровень клеточной энергии АТФ и стимулирует наполненность мышечной ткани."
+                    data-v1="5 000 мг" data-l1="Чистый креатин"
+                    data-v2="200 mesh" data-l2="Ультрапомол"
+                    data-v3="100%" data-l3="Биодоступность"
+                    data-v4="60" data-l4="Порций в банке"
+                    data-price="1 390 ₽" data-old="1 750 ₽">
+              <div class="gallery-view__tab-icon">
+                <img src="img/creatine.svg" alt="Креатин">
+              </div>
+              <div class="gallery-view__tab-meta">
+                <span class="gallery-view__tab-type">Креатин</span>
+                <span class="gallery-view__tab-name">UltraPure 300g</span>
+                <span class="gallery-view__tab-cost">1 390 ₽</span>
+              </div>
+            </button>
+
+            <button class="gallery-view__tab"
+                    data-img="img/vitamins.svg"
+                    data-badge="🛡️ Здоровье & Иммунитет"
+                    data-cat="Витаминно-минеральный комплекс"
+                    data-title="Мультивитамины Daily Sport Men & Women"
+                    data-desc="Полноценный комплекс из 30 микронутриентов, минералов и антиоксидантов для поддержки иммунной системы, суставов, связок и стабильного обмена веществ в условиях постоянных физических нагрузок."
+                    data-v1="30" data-l1="Микронутриентов"
+                    data-v2="Хелат" data-l2="Легкое усвоение"
+                    data-v3="100%" data-l3="Дневная норма"
+                    data-v4="60" data-l4="Капсул в банке"
+                    data-price="1 650 ₽" data-old="2 050 ₽">
+              <div class="gallery-view__tab-icon">
+                <img src="img/vitamins.svg" alt="Витамины">
+              </div>
+              <div class="gallery-view__tab-meta">
+                <span class="gallery-view__tab-type">Витамины</span>
+                <span class="gallery-view__tab-name">Daily Sport Pack</span>
+                <span class="gallery-view__tab-cost">1 650 ₽</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Как заказать -->
+    <section class="order-guide" id="guide">
+      <div class="wrapper">
+        <h2 class="section-title">Как оформить заказ</h2>
+
+        <div class="order-guide__grid">
+          <div class="guide-card">
+            <span class="guide-card__num">1</span>
+            <h3 class="guide-card__title">Выбор товаров</h3>
+            <p class="guide-card__text">
+              Ознакомьтесь с ассортиментом в каталоге или оставьте контакты для персонального подбора под ваши тренировки.
+            </p>
+          </div>
+
+          <div class="guide-card">
+            <span class="guide-card__num">2</span>
+            <h3 class="guide-card__title">Подтверждение</h3>
+            <p class="guide-card__text">
+              Наш менеджер свяжется с вами в течение 15 минут, уточнит любимый вкус, объем и согласует адрес доставки.
+            </p>
+          </div>
+
+          <div class="guide-card">
+            <span class="guide-card__num">3</span>
+            <h3 class="guide-card__title">Получение</h3>
+            <p class="guide-card__text">
+              Заберите заказ у курьера или в пункте выдачи с предварительной проверкой целостности упаковки перед оплатой.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews-section" id="reviews">
+      <div class="wrapper">
+        <h2 class="section-title">Отзывы спортсменов</h2>
+
+        <div class="reviews-section__grid">
+          <article class="review-box">
+            <div class="review-box__top">
+              <div class="review-box__person">
+                <div class="review-box__avatar">МС</div>
+                <div class="review-box__meta">
+                  <span class="review-box__author">Михаил Соколов</span>
+                  <span class="review-box__status">КМС по пауэрлифтингу</span>
+                </div>
+              </div>
+              <div class="review-box__stars" aria-label="5 звезд">
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+            </div>
+            <p class="review-box__text">
+              «Беру сывороточный протеин и креатин уже третий месяц. Вкус шоколада отличный, порошок растворяется без комков даже в холодном молоке. Доставка в Санкт-Петербург за 2 дня. Результатом силовых очень доволен!»
+            </p>
+          </article>
+
+          <article class="review-box">
+            <div class="review-box__top">
+              <div class="review-box__person">
+                <div class="review-box__avatar">ЕП</div>
+                <div class="review-box__meta">
+                  <span class="review-box__author">Екатерина Попова</span>
+                  <span class="review-box__status">Фитнес-тренер</span>
+                </div>
+              </div>
+              <div class="review-box__stars" aria-label="5 звезд">
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+            </div>
+            <p class="review-box__text">
+              «Регулярно заказываю BCAA и мультивитамины себе и подопечным. Состав полностью соответствует европейским стандартам, восстанавливаться после интенсивных нагрузок стало гораздо легче. Консультанты всегда на связи!»
+            </p>
+          </article>
+
+          <article class="review-box review-box--full">
+            <div class="review-box__top">
+              <div class="review-box__person">
+                <div class="review-box__avatar">АВ</div>
+                <div class="review-box__meta">
+                  <span class="review-box__author">Артем Васильев</span>
+                  <span class="review-box__status">Марафонец</span>
+                </div>
+              </div>
+              <div class="review-box__stars" aria-label="5 звезд">
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+            </div>
+            <p class="review-box__text">
+              «Отличный выбор изотоников и витаминных комплексов для циклических видов спорта. Проверил серийные номера на официальном сайте бренда — 100% подлинность. Доставили в пункт выдачи точно в срок перед важным стартом!»
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="wrapper">
+        <h2 class="section-title">Часто задаваемые вопросы</h2>
+        <div class="faq-container" id="faqList">
+          <div class="faq-card">
+            <button class="faq-card__header" aria-expanded="false">
+              <span>Как выбрать подходящий тип протеина?</span>
+              <span class="faq-card__chevron">&#9660;</span>
+            </button>
+            <div class="faq-card__body">
+              <p>Для приема сразу после силовой тренировки идеален сывороточный концентрат (WPC) или изолят (WPI) с высокой скоростью усвоения (20–40 минут). Для поддержания мышц ночью или при длительных перерывах между приемами пищи рекомендуется мицеллярный казеин медленного высвобождения.</p>
+            </div>
+          </div>
+
+          <div class="faq-card">
+            <button class="faq-card__header" aria-expanded="false">
+              <span>Как работает доставка и возможна ли оплата при получении?</span>
+              <span class="faq-card__chevron">&#9660;</span>
+            </button>
+            <div class="faq-card__body">
+              <p>Мы доставляем курьером до двери и в пункты выдачи СДЭК и Boxberry по всей России за 1–3 рабочих дня. Вы можете проверить целостность упаковки и срок годности перед оплатой заказа при получении.</p>
+            </div>
+          </div>
+
+          <div class="faq-card">
+            <button class="faq-card__header" aria-expanded="false">
+              <span>Вся ли продукция в магазине сертифицирована?</span>
+              <span class="faq-card__chevron">&#9660;</span>
+            </button>
+            <div class="faq-card__body">
+              <p>Да, абсолютно все позиции имеют государственные свидетельства о государственной регистрации (СГР), декларации соответствия ЕАС и сертификаты независимых лабораторных испытаний на отсутствие допинга.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Заявка на консультацию -->
+    <section class="order-section" id="order">
+      <div class="wrapper">
+        <div class="order-section__header">
+          <h2 class="section-title">Персональный подбор питания</h2>
+          <p class="order-section__desc">
+            Оставьте заявку — наш специалист свяжется с вами в течение 15 минут и составит индивидуальный план приема добавок под ваши цели.
+          </p>
+        </div>
+
+        <div class="order-section__card">
+          <form class="lead-form" action="#" method="POST">
+            <div class="lead-form__row">
+              <div class="lead-form__col">
+                <label for="lead-name" class="lead-form__label">Ваше имя <span class="lead-form__star">*</span></label>
+                <input type="text" id="lead-name" name="name" class="lead-form__control" placeholder="Иван Петров" required>
+              </div>
+
+              <div class="lead-form__col">
+                <label for="lead-phone" class="lead-form__label">Телефон <span class="lead-form__star">*</span></label>
+                <input type="tel" id="lead-phone" name="phone" class="lead-form__control" placeholder="+7 (900) 123-45-67" required>
+                <span class="lead-form__tip">Формат: +7 или 8 и 10 цифр номера</span>
+              </div>
+            </div>
+
+            <div class="lead-form__group">
+              <label for="lead-email" class="lead-form__label">Электронная почта <span class="lead-form__star">*</span></label>
+              <input type="email" id="lead-email" name="email" class="lead-form__control" placeholder="you@example.com" required>
+            </div>
+
+            <div class="lead-form__group">
+              <label for="lead-category" class="lead-form__label">Основная цель / категория <span class="lead-form__star">*</span></label>
+              <select id="lead-category" name="category" class="lead-form__control lead-form__select" required>
+                <option value="protein">Сывороточный протеин и набор массы</option>
+                <option value="bcaa">BCAA / Аминокислоты для восстановления</option>
+                <option value="creatine">Креатин для роста силы</option>
+                <option value="vitamins">Спортивные витамины и связки</option>
+              </select>
+            </div>
+
+            <div class="lead-form__group">
+              <label for="lead-comment" class="lead-form__label">Ваши пожелания или тренировочный стаж</label>
+              <textarea id="lead-comment" name="comment" class="lead-form__control lead-form__textarea" placeholder="Укажите ваш вид спорта, аллергии или предпочтения по вкусам..."></textarea>
+            </div>
+
+            <div class="lead-form__agree">
+              <input type="checkbox" id="lead-agree" name="agreement" class="lead-form__checkbox" required checked>
+              <label for="lead-agree" class="lead-form__agree-label">
+                Согласен на <a href="#" class="open-privacy-policy auth-policy-link">обработку персональных данных</a> в соответствии с политикой конфиденциальности <span class="lead-form__star">*</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn--accent lead-form__btn">Получить консультацию</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="site-footer" id="contacts">
+    <div class="wrapper">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <span class="site-footer__brand-title">SportFuel</span>
+          <p class="site-footer__brand-desc">Официальный магазин спортивного питания и добавок высшего стандарта качества.</p>
+        </div>
+
+        <div class="site-footer__contacts">
+          <a href="tel:88005553535" class="site-footer__link">8 (800) 555-35-35 (Бесплатно по РФ)</a>
+          <a href="mailto:order@sportfuel.ru" class="site-footer__link">order@sportfuel.ru</a>
+          <span class="site-footer__desc" style="color: var(--color-gray); font-size: 0.9rem;">Ежедневно с 09:00 до 21:00</span>
+        </div>
+
+        <div class="site-footer__nav">
+          <ul class="site-footer__menu">
+            <li><a href="#catalog" class="site-footer__menu-link">Каталог</a></li>
+            <li><a href="#advantages" class="site-footer__menu-link">Преимущества</a></li>
+            <li><a href="#gallery" class="site-footer__menu-link">Галерея</a></li>
+            <li><a href="#guide" class="site-footer__menu-link">Как заказать</a></li>
+            <li><a href="#reviews" class="site-footer__menu-link">Отзывы</a></li>
+            <li><a href="#faq" class="site-footer__menu-link">FAQ</a></li>
+            <li><a href="auth.html" class="site-footer__menu-link">Личный кабинет</a></li>
+            <li><a href="#" class="site-footer__menu-link open-privacy-policy">Конфиденциальность</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__copy">
+        <p>&copy; 2026 SportFuel. Все права защищены. Премиальное спортивное питание и добавки.</p>
+        <p style="margin-top: 8px;">
+          <a href="#" class="open-privacy-policy" style="color: var(--color-gray); text-decoration: underline; font-size: 0.8rem;">Политика конфиденциальности и согласие на обработку данных</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно быстрой заявки -->
+  <div class="popup-modal" id="appModal" aria-hidden="true">
+    <div class="popup-modal__backdrop" id="appModalBackdrop"></div>
+    <div class="popup-modal__window">
+      <button class="popup-modal__close" id="appModalClose" aria-label="Закрыть окно">&times;</button>
+      <h3 class="popup-modal__title">Заказать консультацию</h3>
+      <form class="popup-modal__form" id="appModalForm">
+        <div class="lead-form__group">
+          <label for="popupName" class="lead-form__label">Ваше имя <span class="lead-form__star">*</span></label>
+          <input type="text" id="popupName" class="lead-form__control" placeholder="Иван" required>
+        </div>
+        <div class="lead-form__group">
+          <label for="popupPhone" class="lead-form__label">Телефон <span class="lead-form__star">*</span></label>
+          <input type="tel" id="popupPhone" class="lead-form__control" placeholder="+7 (900) 123-45-67" required>
+        </div>
+        <div class="lead-form__agree" style="margin-top: 4px; margin-bottom: 6px;">
+          <input type="checkbox" id="popupAgree" class="lead-form__checkbox" required checked>
+          <label for="popupAgree" class="lead-form__agree-label" style="font-size: 0.8rem;">
+            Согласен на <a href="#" class="open-privacy-policy auth-policy-link">обработку персональных данных</a> <span class="lead-form__star">*</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn--accent popup-modal__submit">Отправить</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно авторизации и регистрации -->
+  <div class="popup-modal" id="authModal" aria-hidden="true">
+    <div class="popup-modal__backdrop" id="authModalBackdrop"></div>
+    <div class="popup-modal__window" style="max-width: 480px;">
+      <button class="popup-modal__close" id="authModalClose" aria-label="Закрыть окно">&times;</button>
+      
+      <!-- Вкладки: Вход / Регистрация -->
+      <div class="auth-modal__tabs" id="authModalTabs">
+        <button class="auth-modal__tab is-active" id="tabBtnLogin" data-target="tabLogin">Вход</button>
+        <button class="auth-modal__tab" id="tabBtnRegister" data-target="tabRegister">Регистрация</button>
+      </div>
+
+      <div id="modalAuthAlert" class="auth-alert"></div>
+
+      <!-- Состояние: Пользователь уже вошел -->
+      <div id="modalLoggedInView" style="display: none;">
+        <div class="account-profile-header" style="margin-bottom: 16px;">
+          <div class="account-avatar" style="width: 48px; height: 48px; font-size: 1.4rem;">👤</div>
+          <div class="account-profile-info">
+            <h4 class="account-user-name" id="modalUserName" style="font-size: 1.15rem;">Покупатель</h4>
+            <p class="account-user-email" id="modalUserEmail">email@example.com</p>
+          </div>
+        </div>
+        <div class="account-badge-status" style="margin-bottom: 16px;">
+          <span class="status-dot"></span> Вход выполнен
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 14px;">
+          <a href="auth.html" class="btn btn--accent" style="flex: 1; text-align: center;">Личный кабинет</a>
+          <button id="modalLogoutBtn" class="account-logout-btn" style="flex: 1; margin-top: 0;">Выйти</button>
+        </div>
+      </div>
+
+      <!-- Форма входа (POST /login) -->
+      <div id="tabLogin" class="auth-form-pane is-active">
+        <form class="popup-modal__form" id="modalLoginForm">
+          <div class="lead-form__group">
+            <label for="modalLoginEmail" class="lead-form__label">Электронная почта <span class="lead-form__star">*</span></label>
+            <input type="email" id="modalLoginEmail" class="lead-form__control" placeholder="name@mail.ru" required>
+          </div>
+          <div class="lead-form__group">
+            <label for="modalLoginPass" class="lead-form__label">Пароль <span class="lead-form__star">*</span></label>
+            <input type="password" id="modalLoginPass" class="lead-form__control" placeholder="Введите пароль" required>
+          </div>
+          <div class="lead-form__agree" style="margin-bottom: 12px; margin-top: 4px;">
+            <input type="checkbox" id="modalLoginAgree" class="lead-form__checkbox" required checked>
+            <label for="modalLoginAgree" class="lead-form__agree-label" style="font-size: 0.8rem;">
+              Даю согласие на <a href="#" class="open-privacy-policy auth-policy-link">обработку персональных данных</a> при входе <span class="lead-form__star">*</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn--accent popup-modal__submit">Войти</button>
+          <p style="text-align: center; font-size: 0.85rem; color: var(--color-gray); margin-top: 10px;">
+            Нет аккаунта? <a href="#" id="switchRegLink" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Зарегистрироваться</a>
+          </p>
+        </form>
+      </div>
+
+      <!-- Форма регистрации (POST /register) -->
+      <div id="tabRegister" class="auth-form-pane">
+        <form class="popup-modal__form" id="modalRegisterForm">
+          <div class="lead-form__group">
+            <label for="modalRegName" class="lead-form__label">Ваше имя <span class="lead-form__star">*</span></label>
+            <input type="text" id="modalRegName" class="lead-form__control" placeholder="Иван" required>
+          </div>
+          <div class="lead-form__group">
+            <label for="modalRegEmail" class="lead-form__label">Электронная почта <span class="lead-form__star">*</span></label>
+            <input type="email" id="modalRegEmail" class="lead-form__control" placeholder="name@mail.ru" required>
+          </div>
+          <div class="lead-form__group">
+            <label for="modalRegPass" class="lead-form__label">Пароль <span class="lead-form__star">*</span></label>
+            <input type="password" id="modalRegPass" class="lead-form__control" placeholder="Минимум 6 символов" required minlength="6">
+          </div>
+          <div class="lead-form__agree" style="margin-bottom: 12px; margin-top: 4px;">
+            <input type="checkbox" id="modalRegAgree" class="lead-form__checkbox" required checked>
+            <label for="modalRegAgree" class="lead-form__agree-label" style="font-size: 0.8rem;">
+              Согласен на <a href="#" class="open-privacy-policy auth-policy-link">обработку персональных данных</a> <span class="lead-form__star">*</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn--accent popup-modal__submit">Зарегистрироваться</button>
+          <p style="text-align: center; font-size: 0.85rem; color: var(--color-gray); margin-top: 10px;">
+            Уже есть аккаунт? <a href="#" id="switchLoginLink" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Войти</a>
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Модальное окно: Согласие и Политика конфиденциальности -->
+  <div class="popup-modal" id="privacyPolicyModal" aria-hidden="true">
+    <div class="popup-modal__backdrop" id="privacyPolicyBackdrop"></div>
+    <div class="popup-modal__window privacy-modal__window">
+      <button class="popup-modal__close" id="privacyPolicyClose" aria-label="Закрыть окно">&times;</button>
+      <h3 class="popup-modal__title">Согласие на обработку персональных данных</h3>
+      <div class="privacy-modal__body">
+        <p>Настоящим в соответствии с Федеральным законом № 152-ФЗ «О персональных данных» от 27.07.2006 года, регистрируясь, выполняя вход, оформляя заказ или отправляя заявку на сайте <strong>SportFuel</strong>, вы свободно, своей волей и в своем интересе подтверждаете согласие на обработку ваших персональных данных оператором.</p>
+        
+        <h4>1. Оператор персональных данных</h4>
+        <p>Оператором обработки персональных данных является интернет-магазин спортивного питания и добавок <strong>SportFuel</strong> (e-mail: order@sportfuel.ru, телефон: 8 (800) 555-35-35).</p>
+
+        <h4>2. Перечень обрабатываемых данных</h4>
+        <ul>
+          <li>Фамилия, имя, отчество;</li>
+          <li>Контактный номер телефона;</li>
+          <li>Адрес электронной почты (e-mail);</li>
+          <li>Адрес доставки заказа;</li>
+          <li>Технические данные: IP-адрес, cookie-файлы, информация о браузере и устройстве.</li>
+        </ul>
+
+        <h4>3. Цели сбора и обработки данных</h4>
+        <ul>
+          <li>Регистрация учетной записи и аутентификация в личном кабинете покупателя;</li>
+          <li>Оформление, обработка и оперативная курьерская доставка заказов;</li>
+          <li>Предоставление консультаций специалистов-нутрициологов и обратная связь;</li>
+          <li>Информирование о статусе заказа, акциях и специальных бонусных предложениях;</li>
+          <li>Обеспечение безопасности и стабильного функционирования веб-сайта.</li>
+        </ul>
+
+        <h4>4. Защита и безопасность данных</h4>
+        <p>Обработка данных осуществляется на защищенных серверах с применением современных стандартов шифрования (включая криптографическое хеширование паролей с солью bcrypt и JWT-авторизацию). Персональные данные никогда не передаются посторонним лицам, кроме аккредитованных курьерских служб для выполнения доставки.</p>
+
+        <h4>5. Срок действия согласия и порядок отзыва</h4>
+        <p>Согласие действует бессрочно с момента его предоставления до момента отзыва. Вы можете отозвать согласие в любой момент, направив письмо с темой «Отзыв согласия на обработку ПДн» на адрес <strong>order@sportfuel.ru</strong> или удалив профиль в личном кабинете.</p>
+      </div>
+      <div class="privacy-modal__footer">
+        <button type="button" class="btn btn--accent" id="privacyPolicyConfirmBtn">Понятно, согласен</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Плашка согласия на сайте (Cookie & Персональные данные) -->
+  <div class="consent-banner" id="cookieConsentBanner" role="region" aria-label="Уведомление об обработке персональных данных">
+    <div class="consent-banner__content">
+      <div class="consent-banner__icon">🍪</div>
+      <p class="consent-banner__text">
+        Мы используем файлы cookie и обрабатываем персональные данные пользователей для обеспечения работы магазина в соответствии с 
+        <a href="#" class="consent-banner__link open-privacy-policy">Политикой конфиденциальности</a>.
+        Продолжая использование сайта, вы даете согласие на обработку данных.
+      </p>
+    </div>
+    <div class="consent-banner__actions">
+      <button type="button" class="btn btn--accent consent-banner__btn" id="cookieAcceptBtn">Согласен</button>
+      <button type="button" class="btn btn--outline consent-banner__btn open-privacy-policy">Подробнее</button>
+    </div>
+  </div>
+
+  <!-- Кнопка наверх -->
+  <button class="to-top-btn" id="scrollTopBtn" aria-label="Вернуться наверх" title="Наверх">&#8679;</button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
