@@ -1,4 +1,12 @@
+import { useEffect, useState } from 'react';
+
 function Header({ currentUser, onOpenAuth, onToggleAdmin, isAdminOpen }) {
+  const [theme, setTheme] = useState(() => localStorage.getItem('sportmihel_theme') || 'light');
+
+  useEffect(() => {
+    document.body.classList.toggle('dark-mode', theme === 'dark');
+    localStorage.setItem('sportmihel_theme', theme);
+  }, [theme]);
   return (
     <header className="page-header">
       <div className="wrapper page-header__inner">
@@ -21,6 +29,17 @@ function Header({ currentUser, onOpenAuth, onToggleAdmin, isAdminOpen }) {
         </nav>
 
         <div className="header-tools">
+          <button
+            type="button"
+            className="theme-switch-btn"
+            id="themeSwitch"
+            onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+            aria-label="Сменить тему оформления"
+            title="Сменить тему"
+          >
+            <span>{theme === 'dark' ? '☀️' : '🌙'}</span>
+          </button>
+
           <button
             type="button"
             className="auth-header-link"
